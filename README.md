@@ -10,9 +10,22 @@
 
 > ⚠️ 目前仅支持 **Windows**（通过 Windows 命名管道访问 Clash 内核接口）。
 
-![ProxyTrace 网页面板](docs/screenshot.png)
+## 本分支的改进
 
-> 上图为演示数据，真实数据只存在你本机的 `data/traffic.db`，不会上传。
+- **奶龙主题**：采用浅黄与浅绿配色，在页首和无数据状态加入奶龙元素，并适配手机窄屏。
+- **多周期统计**：支持按日、按自然月、按自然年或自定义起止日期查询总流量，显示代理、直连及上下行用量。原有历史记录可直接查询。
+- **流量趋势图**：按月查看每天的用量，按年查看每月的用量。柱形以颜色区分代理和直连，点选可查看具体数值。
+
+![ProxyTrace 奶龙主题月度统计与流量趋势](docs/traffic-dashboard.png)
+
+*月度统计实拍，由 huafan860-ui 提供。*
+
+### 本分支贡献者
+
+- [huafan860-ui](https://github.com/huafan860-ui)（改进需求与展示截图）
+- [Codex（OpenAI）](https://openai.com/codex/)（协助实现与验证）
+
+原项目由 [Ultraman-Leo-7](https://github.com/Ultraman-Leo-7) 创建。
 
 ---
 

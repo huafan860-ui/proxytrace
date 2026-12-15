@@ -128,6 +128,19 @@ class Storage:
         return [r[0] for r in self.conn.execute(
             "SELECT DISTINCT date FROM traffic ORDER BY date DESC").fetchall()]
 
+    def query_trend(self, date_from, date_to, monthly=False):
+        """按日或自然月汇总选定区间内的代理与直连流量。"""
+        return self.conn.execute(
+            """
+            SELECT substr(date, 1, ?) AS bucket,
+                   SUM(CASE WHEN proxied = 1 THEN download + upload ELSE 0 END),
+                   SUM(CASE WHEN proxied = 0 THEN download + upload ELSE 0 END)
+            FROM traffic WHERE date BETWEEN ? AND ?
+            GROUP BY bucket ORDER BY bucket
+            """,
+            (7 if monthly else 10, date_from, date_to),
+        ).fetchall()
+
     def prune(self, before_date):
         self.conn.execute("DELETE FROM traffic WHERE date < ?", (before_date,))
         self.conn.commit()
