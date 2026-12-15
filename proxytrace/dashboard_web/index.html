@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProxyTrace · 流量统计</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>ProxyTrace</div>
+      <button class="stop" id="stop">停止采集并退出</button>
+    </div>
+  </header>
+
+  <main class="shell dashboard">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <h1 id="title">流量统计</h1>
+        <p id="coverage">正在读取历史记录…</p>
+      </div>
+      <img src="/mascot-hero.webp" width="165" height="174" alt="">
+    </section>
+
+    <section class="panel controls" aria-labelledby="period-title">
+      <div class="control-row">
+        <h2 id="period-title">统计周期</h2>
+        <div class="segments period" id="period" role="group" aria-labelledby="period-title">
+          <button data-value="day" aria-pressed="true">按日</button>
+          <button data-value="month" aria-pressed="false">按月</button>
+          <button data-value="year" aria-pressed="false">按年</button>
+          <button data-value="custom" aria-pressed="false">自定义</button>
+        </div>
+      </div>
+      <div class="date-fields">
+        <div class="field" data-period="day"><label for="date">日期</label><input type="date" id="date" required max="9999-12-31"></div>
+        <div class="field" data-period="month" hidden><label for="month">月份</label><input type="month" id="month" required max="9999-12" placeholder="YYYY-MM"></div>
+        <div class="field" data-period="year" hidden><label for="year">年份</label><input type="number" id="year" required min="1" max="9999" step="1"></div>
+        <div class="custom" data-period="custom" hidden>
+          <div class="field"><label for="start">开始日期</label><input type="date" id="start" required max="9999-12-31"></div>
+          <div class="field"><label for="end">结束日期</label><input type="date" id="end" required max="9999-12-31"></div>
+        </div>
+      </div>
+    </section>
+
+    <p id="status" class="status" role="status">正在读取流量统计…</p>
+
+    <div id="report" hidden>
+      <section aria-labelledby="summary-title">
+        <div class="section-heading">
+          <h2 id="summary-title">流量概览</h2>
+          <p id="range"></p>
+        </div>
+        <div class="summary">
+          <div class="stat total"><h3>总流量</h3><strong id="total"></strong><p id="directions"></p></div>
+          <div class="stat"><h3>代理流量</h3><strong id="proxy-total"></strong><p id="proxy-share"></p></div>
+          <div class="stat"><h3>直连流量</h3><strong id="direct-total"></strong><p id="direct-share"></p></div>
+          <div class="stat"><h3>涉及域名</h3><strong id="hosts"></strong><p>所选日期内去重统计</p></div>
+        </div>
+      </section>
+
+      <section class="panel trend" aria-labelledby="trend-title">
+        <div class="trend-head">
+          <div><h2 id="trend-title">流量趋势</h2><p id="trend-range"></p></div>
+          <div class="trend-legend"><span>代理流量</span><span>直连流量</span></div>
+        </div>
+        <p id="trend-detail" class="trend-detail" aria-live="polite"></p>
+        <div id="trend-scroll" class="trend-scroll" tabindex="0" role="region" aria-labelledby="trend-title">
+          <div id="trend-plot" class="trend-plot"></div>
+        </div>
+      </section>
+
+      <section class="panel ranking" aria-labelledby="ranking-title">
+        <div class="ranking-head">
+          <h2 id="ranking-title">流量排行</h2>
+          <div class="filters">
+            <div class="segments" id="dim" role="group" aria-label="排行维度">
+              <button data-value="host" aria-pressed="true">域名</button>
+              <button data-value="process" aria-pressed="false">软件</button>
+              <button data-value="node" aria-pressed="false">节点</button>
+              <button data-value="policy" aria-pressed="false">策略组</button>
+            </div>
+            <div class="segments" id="proxied" role="group" aria-label="排行流量范围">
+              <button data-value="all" aria-pressed="true">全部</button>
+              <button data-value="1" aria-pressed="false">仅代理</button>
+              <button data-value="0" aria-pressed="false">仅直连</button>
+            </div>
+            <div class="field"><label for="top">显示前</label><input type="number" id="top" value="30" min="5" max="500" step="1"><span>项</span></div>
+          </div>
+        </div>
+        <div id="ranking-table" class="table-scroll" tabindex="0" role="region" aria-label="流量排行表">
+          <table>
+            <thead>
+              <tr><th scope="col">排名</th><th scope="col" id="dimension">域名</th><th scope="col">相对流量</th><th scope="col" class="number">下行</th><th scope="col" class="number">上行</th><th scope="col" class="number">合计</th><th scope="col">出口 / 类型</th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div id="empty" class="empty" hidden>
+          <img src="/mascot-empty.webp" width="112" height="112" alt="">
+          <p>所选日期或筛选条件下暂无流量记录。</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="stopped">已停止采集，程序已退出。可以关闭此页面了。</dialog>
+</body>
+</html>
