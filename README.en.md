@@ -20,7 +20,7 @@ Built for **Clash Verge Rev** (mihomo core). **Zero third-party dependencies** �
 
 *Monthly dashboard screenshot provided by huafan860-ui.*
 
-### Contributors to this branch
+## Contributors
 
 - [huafan860-ui](https://github.com/huafan860-ui) (feature direction and screenshot)
 - [Codex (OpenAI)](https://openai.com/codex/) (implementation and verification assistance)
@@ -38,7 +38,7 @@ The original project was created by [Ultraman-Leo-7](https://github.com/Ultraman
 ## Install
 
 ```bash
-git clone https://github.com/Ultraman-Leo-7/proxytrace.git
+git clone https://github.com/huafan860-ui/proxytrace.git
 ```
 
 Or **Code → Download ZIP** and unzip. Any folder works — the scripts resolve their own path.

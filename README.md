@@ -20,7 +20,7 @@
 
 *月度统计实拍，由 huafan860-ui 提供。*
 
-### 本分支贡献者
+## Contributors
 
 - [huafan860-ui](https://github.com/huafan860-ui)（改进需求与展示截图）
 - [Codex（OpenAI）](https://openai.com/codex/)（协助实现与验证）
@@ -38,7 +38,7 @@
 ## 安装
 
 ```bash
-git clone https://github.com/Ultraman-Leo-7/proxytrace.git
+git clone https://github.com/huafan860-ui/proxytrace.git
 ```
 
 或直接点 GitHub 上的 **Code → Download ZIP** 下载解压。放在任意目录都行（脚本会自动定位自身所在路径，不依赖固定路径）。
