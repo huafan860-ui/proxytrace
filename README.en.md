@@ -10,9 +10,22 @@ Built for **Clash Verge Rev** (mihomo core). **Zero third-party dependencies** �
 
 > ⚠️ Windows only (it talks to the Clash core over a Windows named pipe).
 
-![ProxyTrace dashboard](docs/screenshot.png)
+## Improvements in this branch
 
-> Demo data above. Your real data lives only in `data/traffic.db` on your machine and is never uploaded.
+- **Nailong theme.** A soft yellow and green dashboard with Nailong artwork in the header and empty state, plus a layout that adapts to narrow screens.
+- **Flexible reporting periods.** View totals by day, calendar month, calendar year, or a custom date range. Existing history remains available, with proxy, direct, upload, and download totals.
+- **Traffic charts.** See daily usage in the monthly view and monthly usage in the yearly view. The stacked bars distinguish proxy from direct traffic, and each bar shows its exact figures when selected.
+
+![ProxyTrace monthly traffic report and chart with the Nailong theme](docs/traffic-dashboard.png)
+
+*Monthly dashboard screenshot provided by huafan860-ui.*
+
+### Contributors to this branch
+
+- [huafan860-ui](https://github.com/huafan860-ui) (feature direction and screenshot)
+- [Codex (OpenAI)](https://openai.com/codex/) (implementation and verification assistance)
+
+The original project was created by [Ultraman-Leo-7](https://github.com/Ultraman-Leo-7).
 
 ---
 
